@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Skala Prioritas Tugas</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <h1>Skala Prioritas Tugas</h1>
+            <p>Atur dan kelola tugas berdasarkan tingkat prioritas.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- STATISTIK TUGAS -->
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Tugas</span>
+                <strong class="stat-number" id="totalTasks">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Tugas Aktif</span>
+                <strong class="stat-number" id="activeTasks">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Tugas Diarsipkan</span>
+                <strong class="stat-number" id="archivedTasks">0</strong>
+            </div>
+        </section>
+
+        <!-- FORM TAMBAH DAN EDIT TUGAS -->
+        <section class="task-form-section">
+            <h2 id="formTitle">Tambah Tugas</h2>
+
+            <form id="taskForm">
+
+                <input type="hidden" id="taskId">
+
+                <div class="form-group">
+                    <label for="taskName">Nama Tugas</label>
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="Masukkan nama tugas"
+                        required
+                    >
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="deadline">Deadline</label>
+                        <input
+                            type="date"
+                            id="deadline"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Bobot Pengerjaan (1–100)</label>
+                        <input
+                            type="number"
+                            id="weight"
+                            min="1"
+                            max="100"
+                            placeholder="Contoh: 80"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Deskripsi Tugas</label>
+                    <textarea
+                        id="description"
+                        rows="3"
+                        placeholder="Masukkan deskripsi tugas (opsional)"
+                    ></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="submitButton"
+                    >
+                        Tambah Tugas
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        id="cancelEdit"
+                        hidden
+                    >
+                        Batal Edit
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- DAFTAR TUGAS AKTIF -->
+        <section class="task-section">
+
+            <div class="section-header">
+                <h2>Daftar Tugas</h2>
+
+                <div class="sort-control">
+                    <label for="sortSelect">Urutkan:</label>
+
+                    <select id="sortSelect" class="sort-select">
+                        <option value="manual">Urutan Manual</option>
+                        <option value="deadline-asc">Deadline Terdekat</option>
+                        <option value="deadline-desc">Deadline Terjauh</option>
+                        <option value="weight-desc">Bobot Tertinggi</option>
+                        <option value="weight-asc">Bobot Terendah</option>
+                        <option value="priority">Gabungan Bobot + Deadline</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="taskList" class="task-list"></div>
+
+            <p id="emptyMessage" class="empty-message" hidden>
+                Belum ada tugas. Silakan tambahkan tugas baru.
+            </p>
+
+        </section>
+
+        <!-- DAFTAR ARSIP -->
+        <section class="task-section archive-section">
+
+            <div class="section-header">
+                <h2>Arsip Tugas</h2>
+            </div>
+
+            <div id="archiveList" class="task-list"></div>
+
+            <p id="emptyArchive" class="empty-message" hidden>
+                Belum ada tugas yang diarsipkan.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Program Skala Prioritas Tugas</p>
+    </footer>
+
+    <script src="./script.js"></script>
+</body>
+</html>
