@@ -4,7 +4,34 @@
 // Frontend JavaScript + Backend C
 // ==========================================
 
-const API_URL = "/api/tasks";
+// Kode akses bersama disimpan selama tab browser aktif
+const ACCESS_CODE_KEY = "skalaPrioritasAccessCode";
+
+// Meminta kode akses jika belum tersedia
+function getAccessCode() {
+    let accessCode = sessionStorage.getItem(ACCESS_CODE_KEY);
+
+    if (!accessCode) {
+        accessCode = prompt("Masukkan kode akses aplikasi:");
+
+        if (!accessCode || !accessCode.trim()) {
+            throw new Error("Kode akses diperlukan untuk membuka aplikasi.");
+        }
+
+        accessCode = accessCode.trim();
+
+        sessionStorage.setItem(ACCESS_CODE_KEY, accessCode);
+    }
+
+    return accessCode;
+}
+
+// Membuat header autentikasi untuk backend
+function getAccessHeaders() {
+    return {
+        "X-Access-Code": getAccessCode()
+    };
+}
 
 // Data tugas aplikasi
 let tasks = [];
@@ -70,7 +97,15 @@ async function initializeApp() {
 
 // Mengambil seluruh data tugas dari server
 async function loadTasksFromServer() {
-    const response = await fetch(API_URL);
+    const response = await fetch(API_URL, {
+        method: "GET",
+        headers: getAccessHeaders()
+    });
+
+    if (response.status === 401) {
+        sessionStorage.removeItem(ACCESS_CODE_KEY);
+        throw new Error("Kode akses tidak valid. Silakan muat ulang halaman.");
+    }
 
     if (!response.ok) {
         throw new Error("HTTP Error: " + response.status);
@@ -108,10 +143,18 @@ async function saveTasksToServer() {
             const response = await fetch(API_URL, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    ...getAccessHeaders()
                 },
                 body: JSON.stringify(tasks)
             });
+
+            if (response.status === 401) {
+                sessionStorage.removeItem(ACCESS_CODE_KEY);
+                throw new Error(
+                    "Kode akses tidak valid. Silakan muat ulang halaman."
+                );
+            }
 
             if (!response.ok) {
                 const responseText = await response.text();
@@ -126,7 +169,7 @@ async function saveTasksToServer() {
                         errorMessage = errorData.error;
                     }
                 } catch {
-                    // Respons bukan JSON, gunakan pesan default.
+                    // Gunakan pesan default.
                 }
 
                 throw new Error(errorMessage);
