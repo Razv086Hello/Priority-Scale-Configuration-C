@@ -1,0 +1,459 @@
+
+/* ==========================================
+   RESET DAN DASAR
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+    background: #2563eb;
+    color: white;
+    padding: 24px 16px;
+}
+
+.header-content {
+    width: 100%;
+    max-width: 868px;
+    margin: auto;
+}
+
+.header h1 {
+    font-size: 25px;
+}
+
+.header p {
+    margin-top: 4px;
+    opacity: 0.9;
+}
+
+
+/* ==========================================
+   CONTAINER
+========================================== */
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 16px;
+}
+
+
+/* ==========================================
+   STATISTIK
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 16px 10px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card span {
+    display: block;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+
+/* ==========================================
+   FORM
+========================================== */
+
+.task-form-section {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.task-form-section h2 {
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* ==========================================
+   TOMBOL
+========================================== */
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.15s ease;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+}
+
+.btn-edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.btn-edit:hover {
+    background: #bfdbfe;
+}
+
+.btn-archive {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.btn-archive:hover {
+    background: #fde68a;
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.btn-delete:hover {
+    background: #fecaca;
+}
+
+.btn-restore {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.btn-restore:hover {
+    background: #bbf7d0;
+}
+
+.btn-move {
+    background: #f3f4f6;
+    color: #374151;
+    min-width: 36px;
+}
+
+.btn-move:hover {
+    background: #e5e7eb;
+}
+
+.btn-move:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==========================================
+   BAGIAN TUGAS
+========================================== */
+
+.task-section {
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+}
+
+.sort-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort-control label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.sort-select {
+    border: 1px solid #d1d5db;
+    background: white;
+    color: #374151;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+
+/* ==========================================
+   KARTU TUGAS
+========================================== */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-card {
+    background: white;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #2563eb;
+    min-width: 0;
+}
+
+.task-card.archived-task {
+    opacity: 0.8;
+    border-left-color: #9ca3af;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.task-name {
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.task-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.task-description {
+    width: 100%;
+    color: #6b7280;
+    overflow-wrap: anywhere;
+}
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.task-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.task-actions button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.overdue-warning {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.deadline-warning {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.deadline-normal {
+    color: #6b7280;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+
+/* ==========================================
+   PESAN KOSONG
+========================================== */
+
+.empty-message {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    color: #6b7280;
+    border-radius: 10px;
+}
+
+
+/* ==========================================
+   ARSIP
+========================================== */
+
+.archive-section {
+    margin-top: 30px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 699px) {
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sort-control {
+        width: 100%;
+    }
+
+    .sort-select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .task-actions button {
+        flex: 1;
+    }
+
+}
+
+@media (min-width: 700px) {
+
+    .header {
+        padding: 30px 16px;
+    }
+
+    .container {
+        padding: 25px 16px;
+    }
+
+    .task-actions {
+        justify-content: flex-end;
+    }
+
+    .task-actions button {
+        flex: 0 0 auto;
+    }
+
+}
